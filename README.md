@@ -37,6 +37,26 @@ assert!(t.verify().is_ok());
 cargo test
 ```
 
+
+## Production Use
+
+This crate is a **minimal reference implementation**. It shows the design
+principles — signed messages, verified entrypoints, tamper-evident audit
+chain — but it is not meant to be dropped into production as-is.
+
+For a real deployment, three things change:
+
+- **Key management** becomes the core problem (not the code).
+- **Performance** constraints dictate the audit chain design.
+- **Operational requirements** (logs, alerts, incident response) shape
+  what gets verified and what gets dropped.
+
+If you need this done properly, in your own environment, with your own
+constraints — contact me. I do not sell the module; I sell the integration.
+
+📧 **magestedeco92@gmail.com**
+
+
 ## License
 
 MIT
