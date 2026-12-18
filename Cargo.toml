@@ -1,0 +1,17 @@
+[package]
+name = "rust-secure-bus"
+version = "0.1.0"
+edition = "2021"
+description = "A minimal Rust library for signed message passing with a Blake3 audit chain."
+license = "MIT"
+
+[dependencies]
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+bincode = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+
+[dev-dependencies]
+rand = "0.8"
