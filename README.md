@@ -2,10 +2,12 @@
 
 A minimal Rust library for **signed message passing** with a **Blake3 audit chain**.
 
+[Documentation](https://docs.rs/rust-secure-bus) | [GitHub](https://github.com/Ruben-Rust1/rust-secure-bus)
+
 ## What it does
 
-- `Tuple` — a message with source, topic, payload, timestamp, and Ed25519 signature.
-- `AuditChain` — an append-only Blake3 hash chain for tamper-evident logging.
+- `Tuple` - a message with source, topic, payload, timestamp, and Ed25519 signature.
+- `AuditChain` - an append-only Blake3 hash chain for tamper-evident logging.
 
 Every tuple is verified before use. Every audit entry is chained to the previous one.
 
@@ -17,32 +19,42 @@ Most message buses trust the network. This one trusts nothing:
 - tampered payloads are rejected;
 - the audit chain detects any insertion, deletion, or modification.
 
+## Installation
+
+    cargo add rust-secure-bus
+
+Or add to your `Cargo.toml`:
+
+    [dependencies]
+    rust-secure-bus = "0.1"
+
 ## Usage
 
-```rust
-use ed25519_dalek::SigningKey;
-use rust_secure_bus::Tuple;
+    use ed25519_dalek::SigningKey;
+    use rust_secure_bus::Tuple;
 
-let key = SigningKey::generate(&mut rand::rngs::OsRng);
-let mut t = Tuple::new("forge", "proposal", b"hello");
-t.sign(&key);
-assert!(t.verify().is_ok());
+    let key = SigningKey::generate(&mut rand::rngs::OsRng);
+    let mut t = Tuple::new("forge", "proposal", b"hello");
+    t.sign(&key);
+    assert!(t.verify().is_ok());
 
+## Examples
 
-```
+An end-to-end example is in `examples/sign_and_verify.rs`:
+
+    cargo run --example sign_and_verify
+
+It demonstrates signing a message, verifying it, logging it in an audit chain, and detecting tampering.
 
 ## Tests
 
-```bash
-cargo test
-```
-
+    cargo test
 
 ## Production Use
 
 This crate is a **minimal reference implementation**. It shows the design
-principles — signed messages, verified entrypoints, tamper-evident audit
-chain — but it is not meant to be dropped into production as-is.
+principles - signed messages, verified entrypoints, tamper-evident audit
+chain - but it is not meant to be dropped into production as-is.
 
 For a real deployment, three things change:
 
@@ -52,10 +64,9 @@ For a real deployment, three things change:
   what gets verified and what gets dropped.
 
 If you need this done properly, in your own environment, with your own
-constraints — contact me. I do not sell the module; I sell the integration.
+constraints - contact me. I do not sell the module; I sell the integration.
 
-📧 **magestedeco92@gmail.com**
-
+magestedeco92@gmail.com
 
 ## License
 

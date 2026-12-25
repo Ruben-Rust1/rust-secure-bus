@@ -2,8 +2,15 @@
 name = "rust-secure-bus"
 version = "0.1.0"
 edition = "2021"
-description = "A minimal Rust library for signed message passing with a Blake3 audit chain."
+description = "Signed message passing with a Blake3 audit chain — Ed25519 signatures, verified entrypoints, tamper-evident logging."
 license = "MIT"
+repository = "https://github.com/Ruben-Rust1/rust-secure-bus"
+readme = "README.md"
+documentation = "https://docs.rs/rust-secure-bus"
+homepage = "https://github.com/Ruben-Rust1/rust-secure-bus"
+keywords = ["security", "cryptography", "audit", "signatures", "messaging"]
+categories = ["cryptography", "authentication", "command-line-utilities"]
+rust-version = "1.70"
 
 [dependencies]
 ed25519-dalek = { version = "2", features = ["rand_core"] }
@@ -15,3 +22,6 @@ thiserror = "1"
 
 [dev-dependencies]
 rand = "0.8"
+
+[package.metadata.docs.rs]
+all-features = true
