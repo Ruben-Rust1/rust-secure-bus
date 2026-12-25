@@ -1,5 +1,10 @@
 # rust-secure-bus
 
+[![Crates.io](https://img.shields.io/crates/v/rust-secure-bus?logo=rust)](https://crates.io/crates/rust-secure-bus)
+[![Downloads](https://img.shields.io/crates/d/rust-secure-bus)](https://crates.io/crates/rust-secure-bus)
+[![Docs.rs](https://img.shields.io/docsrs/rust-secure-bus)](https://docs.rs/rust-secure-bus)
+[![License](https://img.shields.io/crates/l/rust-secure-bus)](LICENSE)
+
 A minimal Rust library for **signed message passing** with a **Blake3 audit chain**.
 
 [Documentation](https://docs.rs/rust-secure-bus) | [GitHub](https://github.com/Ruben-Rust1/rust-secure-bus)
